@@ -1,6 +1,7 @@
 # TASK-00005: Set up Shadcn UI via official CLI
 
-**Status:** REVIEW
+**Status:** APPROVED
+**Approval note:** Verified merged (PR #6) at merge commit 49915f3; recorded as APPROVED per governance lifecycle rule.
 **Phase:** Phase 02 — Baseline Foundation
 **Subphase:** 02.2 — Baseline code quality and UI foundation
 **Dependencies:** Task 00004 (official Next.js scaffold), Task 00001 (planning and governance baseline)
@@ -44,7 +45,9 @@ The shadcn `init` step installs project configuration, CSS theme variables, the 
 | Field | Value |
 |---|---|
 | Implementation branch | task/00005-shadcn-ui-setup |
-| Commit | pending AGENT-git commit |
-| PR | pending |
+| Commit | 345dd4bc23cb3f79b4f9b01fe23efb80906ddb35 (feat(ui): Initialize Shadcn UI via official CLI; merged to main as squash 49915f3) |
+| PR | #6 — chore(tasks): TASK-00005 — Shadcn UI setup via official CLI (merged) |
 | Validations run | tsc --noEmit exit 0; biome format --write exit 0 (3 generated files formatted — official CLI output, same deviation as TASK-00004); biome check exit 0; npm run build exit 0 |
 | Deviations from plan | None. The CLI created a starter Button component during init (official behavior, not manually authored); Biome formatting was applied to CLI-generated files. |
+
+- Approval note: Verified merged via PR #6 at `49915f307119e971dc75b4230b69dd573eb66c3b`; recorded as APPROVED per governance lifecycle rule.
