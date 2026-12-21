@@ -3,7 +3,8 @@
 - **ID:** 00002
 - **Phase:** 01 — Development Infrastructure
 - **Subphase:** 01.2 — PostgreSQL and Redis
-- **Status:** PENDING
+- **Status:** APPROVED
+- **Approval note:** Verified merged (PR #2) at merge commit c572e9b; recorded as APPROVED per governance lifecycle rule.
 - **Branch:** task/00002-docker-dev-infra
 - **Created:** 2026-12-21
 - **Dependencies:** TASK-00001 (merged; environment variable names established)
