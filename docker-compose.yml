@@ -1,0 +1,56 @@
+# -----------------------------------------------------------------------------
+# Agent-First SaaS Starter — local development infrastructure stack (Phase 01)
+#
+# Brings up PostgreSQL and Redis with health checks, persistent data volumes
+# and environment-driven ports. See .github/planning/DECISIONS.md ADR-004
+# (PostgreSQL via Prisma 7) and ADR-008 (Redis for ephemeral work and queues).
+#
+# Usage: docker compose up -d --wait   |   docker compose down
+# Values come from a local `.env` file that is never committed (see
+# .env.example for the documented variable names; defaults below are standard
+# development values, not secrets).
+# -----------------------------------------------------------------------------
+
+name: agent-first-saas-starter-dev
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    ports:
+      # Host mapping overridable via .env (POSTGRES_HOST_PORT); default matches
+      # DATABASE_URL documented in .env.example.
+      - "${POSTGRES_HOST_PORT:-5432}:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-agent_first_starter_dev}
+      # pg_hba.conf trust rule only for local loopback development. Never reuse
+      # these credentials beyond this compose file or a throwaway instance.
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-agent_first_starter_dev}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    ports:
+      # Host mapping overridable via .env (REDIS_HOST_PORT); ephemeral data only,
+      # per ADR-008 — no volume is mounted and down removes all state.
+      - "${REDIS_HOST_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  # PostgreSQL data survives `docker compose down` (named volume); Redis stores
+  # nothing durable per ADR-008 and so needs no volume.
+  pgdata:
