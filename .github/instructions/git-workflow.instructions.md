@@ -215,8 +215,9 @@ The next task may start only after:
 
 1.  The previous task's PR is actually merged into `main`.
 2.  The task record reflects the verified outcome.
-3.  The user has marked the task `APPROVED`.
+3.  The user approved the previous PR and it has been merged into `main`.
 4.  The user has authorized continuation.
+5.  At the start of the next task, `AGENT-git` changes the previous task Markdown status from `REVIEW` to `APPROVED` and records the verified approval/merge.
 
 An open, pending, blocked, or closed-without-merge PR prevents the next
 task from starting.
@@ -252,7 +253,7 @@ Each task record must track:
 
 Never overwrite or delete completed task records.
 
-Only the user may mark a task `APPROVED`.
+The agent must not mark the active task `APPROVED` during implementation or PR review. When the next task is authorized to start, `AGENT-git` must verify the previous PR was approved by the user and merged into `main`, then update the previous task record to `APPROVED`.
 
 ## 12. Required Task Statuses
 
@@ -270,12 +271,11 @@ Rules:
 -   `IN_PROGRESS` requires user approval and satisfied dependencies.
 -   `REVIEW` means implementation and planned validation are complete
     and ready for human review.
--   `APPROVED` is set only by the user.
+-   `APPROVED` is set by `AGENT-git` only at the start of the next authorized task, after verifying user PR approval and merge of the previous task.
 -   `BLOCKED` is used when a dependency, decision, permission, or
     environment prevents safe progress.
 
-Opening or merging a PR does not authorize an agent to mark a task
-`APPROVED`.
+Opening a PR never authorizes `APPROVED`. PR approval and merge are prerequisites, but the agent applies `APPROVED` only when the next task actually starts.
 
 ## 13. GitHub Repository Protections
 
@@ -338,3 +338,18 @@ Task records use a global, sequential, zero-padded five-digit identifier:
 - PR title/body and task heading reference `TASK-00001`.
 
 The ID is independent of roadmap phase. Never renumber or reuse an existing ID. The Project Planner allocates the next ID only after inspecting the complete task history.
+
+
+## GitHub Issues and Projects
+
+The existing task board is **Agent-First Saas Starter**: https://github.com/users/EDnotSheeran/projects/1 (owner `EDnotSheeran`, Project #1). Never create a replacement Project.
+
+- Every approved task gets exactly one GitHub Issue and one Project item.
+- Do not create Issues/Project items for unapproved plans.
+- `.github/tasks/` stores the full technical specification; the Issue is the canonical Project item.
+- `AGENT-git` alone creates/updates Issues, adds them to the Project, and synchronizes Project status.
+- Inspect existing Issues/items by the five-digit task ID before creating anything. Reuse matching records; never duplicate.
+- Inspect actual Project fields and status options before editing. Do not modify the Project schema or settings without explicit authorization.
+- Set `In Progress` when implementation starts, `In Review` when the PR is open, `Blocked` for a verified blocker, and `Done` only after merge is verified. Adapt to existing option labels without changing the schema.
+- Check `gh auth status`; GitHub Projects requires the `project` scope. If missing, ask the user to run `gh auth refresh -s project`.
+- Follow `.github/GITHUB_PROJECTS.md` for exact commands, mappings, idempotency, and stop conditions.

@@ -684,7 +684,7 @@ Statuses:
 -   `APPROVED`
 -   `BLOCKED`
 
-Only the user may mark a task as `APPROVED`.
+`AGENT-git` sets `APPROVED` only when starting the next authorized task, after verifying the previous PR received the user's approval and was merged into `main`.
 
 ### 19.3 Git governance
 

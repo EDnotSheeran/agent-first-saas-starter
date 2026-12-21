@@ -196,11 +196,11 @@ Allowed statuses:
 - `APPROVED`
 - `BLOCKED`
 
-Only the user may set `APPROVED`.
+`APPROVED` is a deferred transition performed by `AGENT-git` only when the next task starts, after verifying that the previous PR was approved by the user and merged into `main`.
 
 Agents may set `REVIEW` after implementation and validation.
 
-A task must not be marked `APPROVED` merely because a Pull Request was opened or merged.
+A task remains `REVIEW` while its PR is awaiting review or merge. Do not mark it `APPROVED` immediately when the PR is opened, approved, or merged. At the start of the next authorized task, verify the previous PR was approved by the user and merged into `main`, then change the previous task to `APPROVED`.
 
 ## 7. Implementation Workflow
 
@@ -382,6 +382,7 @@ All persistent artifacts must be written in English, including code, identifiers
 A task is one independently reviewable, coherent outcome—not an entire feature area, phase, or broad implementation milestone.
 
 Default sizing guidance:
+
 - Prefer approximately 1–5 changed files when practical.
 - Prefer one primary behavior, capability, configuration outcome or narrowly scoped technical foundation.
 - Keep acceptance criteria small enough to verify in one focused review.
@@ -394,4 +395,3 @@ Default sizing guidance:
 Before approval, the planner must show the expected files/modules, the proposed implementation sequence, the official tools/examples/CLIs to be used, likely dependency changes, validation commands, and an estimated review size. The user approves the approach and scope—not merely the task title.
 
 A task must not expand during implementation. If inspection reveals materially broader work, stop, report the discovery, and propose a revised or split plan for approval.
-

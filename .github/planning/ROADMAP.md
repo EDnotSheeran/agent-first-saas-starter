@@ -53,7 +53,7 @@ Each individual task uses the following statuses:
 -   `APPROVED`
 -   `BLOCKED`
 
-Only the user may mark a task as `APPROVED`.
+The agent must defer the `APPROVED` transition until it starts the next task. At that point, it may mark the previous task `APPROVED` only after verifying that the previous PR received the user's approval and was merged into `main`.
 
 The agent may mark a task as `REVIEW` after implementation and the
 planned validations are complete.
@@ -67,7 +67,7 @@ A phase is considered complete when:
 -   Planned tests are passing.
 -   Related documentation has been updated.
 -   The corresponding Pull Requests have been merged into `main`.
--   The user has approved the corresponding tasks.
+-   The corresponding PRs have been approved by the user and merged into `main`; the agent records `APPROVED` when the next task starts.
 
 ## 3. Phase Overview
 
