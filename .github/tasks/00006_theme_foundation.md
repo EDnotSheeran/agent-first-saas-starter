@@ -1,6 +1,7 @@
 # TASK-00006: Theme foundation with Light/Dark/System switching
 
-**Status:** REVIEW
+**Status:** APPROVED
+**Approval note:** Verified merged via PR #7 at `af5d3e32c10652a0b08fcf542600d1a68c5ab5c4`; recorded as APPROVED per governance lifecycle rule.
 **Phase:** Phase 02 — Application Foundation
 **Subphase:** 02.3 — Design system and theme
 **Dependencies:** Task 00005 (Shadcn UI setup)
@@ -53,3 +54,5 @@ Implement the approved Light/Dark/System theme behavior from subphase 02.3 using
 Browser-level check for persisted preference and zero hydration warnings across Light/Dark/System is left to manual verification after merge; SSR output already rendered without server-side theme mismatch (class-based theming, `suppressHydrationWarning` applied).
 
 Known limitation: with Next.js 16 Cache Components (`cacheComponents: true` + `partialPrefetching: true`) plus `next-themes@0.4.6`, the library renders its theme-resolution `<script>` synchronously in the document body, which produces the expected dev-overlay error "Cannot render a sync or defer <script> outside the main document" during streaming. The user explicitly accepted this dev-only warning for now; official fixes (next-themes PR #386/#354) are unmerged and no newer package release exists as of this task.
+
+- Approval note: Verified merged via PR #7 at `af5d3e32c10652a0b08fcf542600d1a68c5ab5c4`; recorded as APPROVED per governance lifecycle rule.

@@ -4,7 +4,8 @@
 
 Install the client-side state, URL-state, and form libraries approved by ADR-015 and wire a minimal, verified integration slice for each. This establishes the reusable foundations that every feature in Phase 02 depends on.
 
-**Status:** REVIEW
+**Status:** APPROVED
+**Approval note:** Verified merged via PR #9 at `8a9c2574c3dece1793baba7a2a780e2eeaaeca02`; recorded as APPROVED per governance lifecycle rule.
 **Phase:** 02 — Backend & Frontend Core
 **Subphase:** 02.4 — Application state, forms and navigation foundations
 **Depends On:** TASK-00001 (Env/Secrets Conventions), TASK-00006 (Theme Foundation)
@@ -63,6 +64,7 @@ Install the client-side state, URL-state, and form libraries approved by ADR-015
 | --- | --- | --- |
 | 2026-12-21 | Task proposed by Project Planner; user approved plan and merge of previous tasks | Branch `task/00007-state-forms-foundation` |
 | Implementation complete | RHF+Zod, SWR (via `/api/server-time`), nuqs enum state, Zustand UI store wired with demo slices on the home page; biome/tsc clean | pending commit |
+| 2026-12-21 | PR #9 verified MERGED at merge commit 8a9c257 on origin/main; task marked APPROVED when authorized start of TASK-00008 (subphase 02.4) | PR #9 / merge commit 8a9c257 |
 
 ## Notes
 
