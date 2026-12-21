@@ -3,7 +3,8 @@
 - **ID:** 00004
 - **Phase:** 02 — Application Foundation
 - **Subphase:** 02.1 — Official Next.js scaffold
-- **Status:** REVIEW
+- **Status:** APPROVED
+- **Approval note:** Verified merged via PR #5 at c56a17231f30ad5316630180e0b72721122e2f79; recorded as APPROVED per governance lifecycle rule.
 - **Branch:** task/00004-official-nextjs-scaffold
 - **Created:** 2026-12-21
 - **Dependencies:** TASK-00001 (APPROVED), TASK-00002 (APPROVED)
@@ -121,6 +122,7 @@ Verified on 2026-12-21 (exit codes and observations recorded at validation time)
   - Dev-server smoke test on port 3000: HTTP 200 for `/`; server stopped afterwards.
 - Governance and infra files (`.github/**`, planning docs, `docker-compose.yml`, `.env.example`, existing task records) verified unchanged; working tree contains only new scaffold artifacts plus this task record. Generated `next dev` artifact `AGENTS.md` was committed together with the work as its own content documents it creates and keeps the tree clean when committed.
 - No ESLint/Prettier or unapproved test framework present, consistent with accepted decisions.
+- Approval note: Verified merged via PR #5 at `c56a17231f30ad5316630180e0b72721122e2f79`; recorded as APPROVED per governance lifecycle rule.
 
 Note on generated README: kept scaffold structure; existing project documentation title/reference preserved at the head of `README.md` so governance pointers remain valid (minimal conflict resolution per plan).
 
