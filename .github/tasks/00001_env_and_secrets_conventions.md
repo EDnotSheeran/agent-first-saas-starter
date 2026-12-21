@@ -3,7 +3,8 @@
 - **ID:** 00001
 - **Phase:** 01 — Development Infrastructure
 - **Subphase:** 01.1 — Environment and secrets conventions
-- **Status:** PENDING
+- **Status:** APPROVED
+- **Approval note:** Verified merged (PR #1) at merge commit 86092f5; recorded as APPROVED per governance lifecycle rule.
 - **Branch:** task/00001-env-secrets-conventions
 - **Created:** 2026-12-21
 - **Dependencies:** None
