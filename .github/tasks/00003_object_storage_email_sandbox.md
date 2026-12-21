@@ -3,7 +3,7 @@
 - **ID:** 00003
 - **Phase:** 01 — Development Infrastructure
 - **Subphase:** 01.3 — Object storage and email sandbox
-- **Status:** REVIEW
+- **Status:** APPROVED
 - **Approved by user:** 2026-12-21 (plan approved as presented; .gitignore deferred to create-next-app scaffolding)
 - **Branch:** task/00003-rustfs-mailpit
 - **Validation completed:** 2026-12-21 (compose up/down full cycle, both services verified healthy and functionally reachable end-to-end)
@@ -138,6 +138,8 @@ Note: no `.gitignore` was added; it will be created by the official `create-next
 | Final stack state re-check | `docker compose up -d --wait` + `ps` | exit 0; 4 services healthy again |
 
 Notable finding recorded for future integrators: hand-rolled SigV4 signing requests returned `403 SignatureDoesNotMatch` against RustFS 1.1.0 raw HTTP even when byte-identical SDK requests succeeded — real AWS SDK clients (verified here) are the reliable integration path.
+
+- **Approval note:** Verified merged via PR #3 at d7bb4bc455b6ee3a02e7ef8d92047d53559299c4; recorded as APPROVED per governance lifecycle rule.
 
 ## Commits
 
