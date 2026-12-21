@@ -1,4 +1,5 @@
 ﻿import type { Metadata } from "next";
+import { Suspense } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,6 +10,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { FormDemo } from "@/features/foundation/components/form-demo";
+import { NuqsDemo } from "@/features/foundation/components/nuqs-demo";
+import { SwrDemo } from "@/features/foundation/components/swr-demo";
 
 export const metadata: Metadata = {
   title: "Agent-First SaaS Starter",
@@ -44,6 +48,20 @@ export default function Home() {
           Switch themes with the control in the header above.
         </CardFooter>
       </Card>
+
+      <h2 className="text-foreground text-lg font-semibold tracking-tight">
+        Foundation state library demo
+      </h2>
+
+      <FormDemo />
+
+      <SwrDemo />
+
+      {/* `useSearchParams()` is used by nuqs internally, so this hook can only
+          be read client-side; Suspense keeps the route statically prerenderable. */}
+      <Suspense fallback={null}>
+        <NuqsDemo />
+      </Suspense>
     </main>
   );
 }
