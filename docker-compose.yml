@@ -1,9 +1,11 @@
 # -----------------------------------------------------------------------------
 # Agent-First SaaS Starter — local development infrastructure stack (Phase 01)
 #
-# Brings up PostgreSQL and Redis with health checks, persistent data volumes
-# and environment-driven ports. See .github/planning/DECISIONS.md ADR-004
-# (PostgreSQL via Prisma 7) and ADR-008 (Redis for ephemeral work and queues).
+# Brings up PostgreSQL, Redis, RustFS object storage and Mailpit email sandbox
+# with health checks, persistent data volumes and environment-driven ports. See
+# .github/planning/DECISIONS.md ADR-004 (PostgreSQL via Prisma 7), ADR-008
+# (Redis for ephemeral work and queues), ADR-009 (RustFS S3-compatible storage)
+# and ADR-012 (Resend in production, Mailpit sandbox in development).
 #
 # Usage: docker compose up -d --wait   |   docker compose down
 # Values come from a local `.env` file that is never committed (see
@@ -50,7 +52,53 @@ services:
       retries: 10
       start_period: 10s
 
+  # RustFS S3-compatible object storage (ADR-009). Official image, pinned to a
+  # stable release tag (verified on Docker Hub; see .github/tasks/00003...).
+  # Run as non-root user `rustfs` (UID 10001); use the named volume below so the
+  # default data directory never hits host permission issues.
+  # S3 API: http://localhost:${RUSTFS_HOST_PORT:-9000} ; Web console on :9001.
+  rustfs:
+    image: rustfs/rustfs:1.1.0
+    restart: unless-stopped
+    ports:
+      # Host mappings overridable via .env; RUSTFS_S3_ENDPOINT in .env.example
+      # must match the exposed host port of the S3 API.
+      - "${RUSTFS_HOST_PORT:-9000}:9000"
+      - "${RUSTFS_CONSOLE_HOST_PORT:-9001}:9001"
+    environment:
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+      RUSTFS_CONSOLE_ENABLE: "true"
+      # Credentials for the local S3 API. Set real values via your untracked .env
+      # file (RUSTFS_S3_ACCESS_KEY_ID / RUSTFS_S3_SECRET_ACCESS_KEY in
+      # .env.example); the fallbacks below are development-only placeholders and
+      # must never be reused in production deployments.
+      RUSTFS_ACCESS_KEY: "${RUSTFS_S3_ACCESS_KEY_ID:-dev-rustfs-access-key}"
+      RUSTFS_SECRET_KEY: "${RUSTFS_S3_SECRET_ACCESS_KEY:-dev-rustfs-secret-key}"
+    volumes:
+      - rustfsdata:/data
+    healthcheck:
+      # Official S3 API health endpoint (verified in official container docs).
+      test: ["CMD", "curl", "-sf", "http://localhost:9000/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  # Mailpit email testing sandbox (ADR-012). Receives SMTP traffic from the app
+  # and stores captured messages in an ephemeral mailbox; nothing is persisted.
+  # SMTP: localhost:${MAILPIT_SMTP_PORT:-1025} (MAILPIT_SMTP_HOST/PORT in
+  # .env.example must match); Web UI on :8025.
+  mailpit:
+    image: axllent/mailpit:v1.35
+    restart: unless-stopped
+    ports:
+      - "${MAILPIT_SMTP_PORT:-1025}:1025"
+      - "${MAILPIT_UI_PORT:-8025}:8025"
+
 volumes:
   # PostgreSQL data survives `docker compose down` (named volume); Redis stores
-  # nothing durable per ADR-008 and so needs no volume.
+  # nothing durable per ADR-008 and so needs no volume. RustFS object data is
+  # persistent for development convenience, but should be treated as disposable.
   pgdata:
+  rustfsdata:
