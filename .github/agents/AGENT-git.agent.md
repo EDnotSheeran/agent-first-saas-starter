@@ -328,8 +328,9 @@ following are true:
 
 1.  The previous task's PR is actually merged into `main`.
 2.  The task's implementation and review outcome are recorded.
-3.  The user has marked the task `APPROVED`.
+3.  The user approved the PR and the PR is verified as merged into `main`.
 4.  The user has requested or authorized continuation.
+5.  At the start of the next task, update the previous task Markdown status from `REVIEW` to `APPROVED`, append the verified PR approval/merge details, and update its Project item to `Done` if not already done.
 
 If the PR is open, awaiting review, blocked, or closed without merge,
 stop and report the state.
@@ -365,7 +366,7 @@ When authorized, update the active task record with:
 -   Merge status when verified.
 -   Relevant notes.
 
-Do not mark a task `APPROVED`. Only the user may do so.
+Do not mark the active task `APPROVED` when opening its PR or while it is awaiting review. When a subsequent task is authorized to start, verify that the previous task PR was approved by the user and merged into `main`; then update the previous task Markdown status to `APPROVED` and verify the previous Project item is `Done`. Never infer approval from merge alone if the user approval event cannot be verified.
 
 Do not rewrite completed task history. Preserve previous results and
 append meaningful updates.

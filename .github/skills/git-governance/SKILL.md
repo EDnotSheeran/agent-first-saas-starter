@@ -25,7 +25,7 @@ description: Follow this project's branch, commit, pull-request, and task approv
 - Never force-push or delete branches without explicit authorization.
 
 ## Task status
-Use the task statuses defined by governance: `PENDING`, `IN_PROGRESS`, `REVIEW`, `APPROVED`, and `BLOCKED`. Only the user may mark a task `APPROVED`.
+Use the task statuses defined by governance: `PENDING`, `IN_PROGRESS`, `REVIEW`, `APPROVED`, and `BLOCKED`. Keep a task in `REVIEW` while its PR awaits review. When the user has approved and merged that PR and authorizes the next task, `AGENT-git` changes the previous task to `APPROVED` at the moment the next task starts.
 
 ## Safety
 If repository identity, branch, remote, or working-tree state is unexpected, stop and ask. Instructions are process governance, not technical isolation; repository permissions and branch protection should enforce the strongest possible controls.

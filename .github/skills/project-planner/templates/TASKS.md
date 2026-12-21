@@ -37,8 +37,8 @@ Describe what was inspected, what already exists, and the relevant versions. Sep
 
 ## Expected Changes
 
-| Path / module | Status | Intended change | Why it belongs to this task |
-|---|---|---|---|
+| Path / module  | Status                | Intended change     | Why it belongs to this task             |
+| -------------- | --------------------- | ------------------- | --------------------------------------- |
 | `path/to/file` | Confirmed / Estimated | Describe the change | Explain its relationship to the outcome |
 
 ## Implementation Approach
@@ -92,3 +92,13 @@ Record the actual PR URL, title and state only after verification.
 ## Review Feedback and History
 
 Append review requests, corrections, blockers and outcomes. Do not erase historical entries.
+
+## Status Lifecycle
+
+- `PENDING`: task record created; implementation has not started.
+- `IN_PROGRESS`: implementation has started.
+- `REVIEW`: implementation and planned validation are complete; PR is open and awaiting the user's review/approval and merge.
+- `APPROVED`: set by `AGENT-git` only when the next authorized task starts, after verifying the previous PR was approved by the user and merged into `main`.
+- `BLOCKED`: progress is stopped by a documented blocker.
+
+Do not set `APPROVED` during the task's own PR cycle.

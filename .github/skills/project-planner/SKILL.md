@@ -165,3 +165,17 @@ If implementation reveals a materially different approach, unexpected files, a l
 - Ask for approval.
 
 Never silently expand an approved task.
+
+
+## Task Status Lifecycle
+
+Apply this exact lifecycle to task Markdown records:
+
+1. Create every new task with `PENDING`.
+2. Change it to `IN_PROGRESS` when implementation actually begins.
+3. Change it to `REVIEW` when implementation and planned validations are complete; the PR is opened while the task is `REVIEW`.
+4. Keep it `REVIEW` until the user has approved the PR and merged it into `main`.
+5. Do not change the just-reviewed task to `APPROVED` immediately after its PR approval or merge. When the user authorizes the next task and that next task is about to start, delegate to `AGENT-git` to verify the previous PR approval and merge, then update the previous task record to `APPROVED` before beginning implementation of the new task.
+6. If the previous PR is approved but not merged, or the approval cannot be verified, do not start the next task and do not set `APPROVED`; report the blocker.
+
+The new task remains `PENDING` until its implementation starts, then becomes `IN_PROGRESS`. The Project item for the previous task should be `Done` after verified merge; this Project status does not replace the deferred Markdown transition.

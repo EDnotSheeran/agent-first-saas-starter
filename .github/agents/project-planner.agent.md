@@ -178,9 +178,9 @@ Allowed statuses: `PENDING`, `IN_PROGRESS`, `REVIEW`, `APPROVED`, `BLOCKED`.
 - New task: `PENDING`.
 - Start implementation only after explicit user approval and satisfied prerequisites.
 - Implementation agent may mark `REVIEW` after completing planned validation.
-- Only the user may mark `APPROVED`.
+- Do not mark the current task `APPROVED` when its PR is opened or reviewed. When beginning a subsequent task, ask `AGENT-git` to verify that the previous PR was approved by the user and merged into `main`; only then update the previous task record to `APPROVED`.
 - Do not treat PR creation, review approval or merge as interchangeable states.
-- Do not begin the next task until the previous PR is actually merged and the user authorizes continuation.
+- Do not begin the next task until the previous PR is actually merged and the user authorizes continuation. At the start of that next task, have `AGENT-git` finalize the previous task status as `APPROVED`.
 
 ## Boundaries
 
