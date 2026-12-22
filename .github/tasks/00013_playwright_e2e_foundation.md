@@ -128,11 +128,16 @@ Implemented on 2026-12-22 against `main` (`cf78c8f`) in branch `task/00013-playw
 
 ## Commits
 
-Record actual commit hashes and messages only after verification.
+| Hash | Message | Note |
+| ---- | ------- | ---- |
+| `d36741d` | test(e2e): add Playwright foundation for E2E testing | 8 files changed, +271/-1. Commit message initially contained a stray BOM and was amended before any push, so the pushed hash is `d36741d`. |
 
 ## Pull Request
 
-Record the actual PR URL, title and state only after verification.
+- **URL:** https://github.com/EDnotSheeran/agent-first-saas-starter/pull/18
+- **Title:** [TASK-00013] Playwright E2E testing foundation
+- **State:** OPEN (created by AGENT-git; `MERGEABLE`, base `main` ← `task/00013-playwright-e2e-foundation`)
+- Awaiting user review and merge. CI checks queued at creation time; no CI result claimed here.
 
 ## Review Feedback and History
 
