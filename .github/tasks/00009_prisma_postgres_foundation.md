@@ -124,7 +124,7 @@ Establish Prisma 7 as the PostgreSQL persistence foundation and provide a server
 - Generated the client into `src/generated/prisma` with `npx prisma generate`.
 - Added `src/server/database/client.ts` with `import "server-only"`, the documented `PrismaPg({ connectionString })` adapter pattern, a required `DATABASE_URL` check, and a development `globalThis` singleton to avoid duplicate clients during hot reload.
 - Added `!src/generated` to Biome's existing `files.includes` so generated Prisma output does not add formatter/import diagnostics; rules remain enabled for authored source.
-- Prisma CLI init added `/src/generated/prisma` to `.gitignore`; that generated ignore rule was removed so generated code can be included for reproducible checkouts. The AGENT-git read-only inspection confirmed the generated files are untracked and not ignored; no Git state was changed.
+- Prisma CLI init temporarily added `/src/generated/prisma` to `.gitignore`; that generated ignore rule was removed before final review. `.gitignore` is unchanged in the final task diff, and the generated client is not ignored by the committed rules.
 - The CLI also created a placeholder `.env` and Prisma skill-install artifacts (`.claude/skills`, `.windsurf/skills`, `.agents/skills`, and `skills-lock.json`). No local env file existed before init. These scaffold side effects were removed without reading or exposing `.env` contents; no secrets or placeholder credentials remain.
 
 ### Validation results
@@ -136,13 +136,13 @@ Establish Prisma 7 as the PostgreSQL persistence foundation and provide a server
 - `npm run build`: passed.
 - Targeted `npx biome check src/server/database/client.ts prisma7.config.ts package.json biome.json`: passed.
 - Full `npx biome check src`: non-zero with 2 known `useExhaustiveDependencies` errors and 1 `noDocumentCookie` warning in the existing TASK-00008 sidebar only. `src/generated` is excluded from Biome; generated code and the sidebar were not manually changed.
+- Authored-file `git diff --check`: passed. The full staged check reports trailing whitespace emitted only in the generated Prisma client; generated output was retained unchanged.
 - Database smoke check: `npx prisma db execute --stdin` with `SELECT 1;` passed against the healthy local PostgreSQL 17 Compose service, using the documented development URL in a process-scoped variable. No `.env` contents were read or changed.
 - No migration, seed, reset/drop, Docker command/change, or database write was performed.
 - `npm audit` reported four high-severity findings from transitive `effect` and `mysql2` packages. Per user direction, no override or downgrade was applied; the findings are disclosed for PR review.
 
 ### Files changed
 
-- `.gitignore` (remove CLI-added generated-client ignore rule)
 - `biome.json` (exclude generated Prisma output from Biome processing)
 - `package.json`, `package-lock.json`
 - `prisma7.config.ts`
@@ -159,12 +159,22 @@ Establish Prisma 7 as the PostgreSQL persistence foundation and provide a server
 
 ## Commits
 
-Record actual commit hashes and messages only after verification.
+- `1baaccf118a9250847197510b708a56e1e0ae108` — `chore(tasks): mark TASK-00008 approved`
+- `d660dc494b6671b8cb6886f48553304223d8366a` — `feat(database): add Prisma 7 PostgreSQL foundation`
 
 ## Pull Request
 
-Record the actual PR URL, title and state only after verification.
+- **URL:** https://github.com/EDnotSheeran/agent-first-saas-starter/pull/12
+- **Title:** `TASK-00009: Prisma 7 PostgreSQL Foundation`
+- **State:** OPEN (verified against GitHub; not merged)
+- **Head commit at opening:** `d660dc494b6671b8cb6886f48553304223d8366a`
+- **Checks at initial verification:** Combined status `pending`, with zero commit statuses and zero check runs reported. No CI result is claimed as passed; recheck after the documentation update is pushed.
 
 ## Review Feedback and History
 
 Append review requests, corrections, blockers and outcomes. Do not erase historical entries.
+
+| Date | Event | Detail |
+|---|---|---|
+| 21/12/2026 | PR opened | PR #12 opened against `main` at https://github.com/EDnotSheeran/agent-first-saas-starter/pull/12, title `TASK-00009: Prisma 7 PostgreSQL Foundation`; state verified `OPEN`. The PR description references issue #11 and discloses the four high-severity transitive audit findings, the documented generate-flag mismatch, validation results, and known limitations. |
+| 21/12/2026 | Initial CI/check status | GitHub reported combined status `pending`, with 0 commit statuses and 0 check runs at initial verification. No CI checks were reported as passed or failed at that point. |
