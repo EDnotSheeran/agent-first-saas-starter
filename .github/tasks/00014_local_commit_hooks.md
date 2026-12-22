@@ -3,7 +3,7 @@
 - **ID:** 00014
 - **Phase:** 02 — Application foundations and quality gates
 - **Subphase:** 02.5 — Tooling and hygiene (local developer environment)
-- **Status:** REVIEW
+- **Status:** APPROVED
 - **Branch:** task/00014-local-commit-hooks (created by AGENT-git from main `59b005e`)
 - **Created:** 2026-12-22
 - **Dependencies:** PR #20 (TASK-00013 finalization record) merged into main — verified
@@ -126,3 +126,4 @@ Implemented on 2026-12-22 in branch `task/00014-local-commit-hooks` (base `59b00
 | ---- | ----- | ----- |
 | 2026-12-22 | Record created; proposal approved | User requested a PR for all changes (verifies work on GitHub, not locally). Implementation started after PR #20 merge verified. |
 | 2026-12-22 | Implemented and validated locally | Hooks installed via official flow; invalid commit rejected by Commitlint; Vitest/Playwright/tsc/Biome baseline green. Status set to REVIEW; PR creation delegated to AGENT-git. |
+| 2026-12-22 | PR #21 merged | PR #21 `[TASK-00014] Local commit hooks — Husky + lint-staged + Commitlint` approved by user and merged into `main` at 2026-12-22T16:01:16Z via squash merge. Merge commit on `main`: `2d9d964` (verified as PR #21's mergeCommit via GitHub API; trees identical to original head `bbb8513fedffe0db9c155d1565e3ed16f0105278` per squash-merge rewrite). |
