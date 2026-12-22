@@ -3,7 +3,7 @@
 - **ID:** 00016
 - **Phase:** Phase 13 — Testing & Production Readiness
 - **Subphase:** 13.2 — Quality gates cleanup (remove exceptions from CI)
-- **Status:** IN_PROGRESS
+- **Status:** APPROVED
 - **Created:** 2026-12-22
 - **Dependencies:** TASK-00015 (APPROVED, PR #24 merged)
 - **Estimated review size:** 3 files (biome.json, sidebar.tsx, this task file)
@@ -124,9 +124,15 @@ Assumptions:
 
 - **PR URL:** https://github.com/EDnotSheeran/agent-first-saas-starter/pull/26
 - **Title:** [TASK-00016] Fix sidebar lint baseline — real fixes, no linter exceptions
-- **State:** OPEN (awaiting user review and merge)
+- **State:** MERGED (squash merge into main)
+- **Merge Commit:** `305e20e` (docs(tasks): update TASK-00016 with PR reference and final state)
+- **Merged By:** @EDnotSheeran (user approval; human authority per governance)
+- **Merged At:** 2026-12-22T18:21:20Z (UTC)
 
 ## Review Feedback and History
+
+- 2026-12-22 (agent): PR #26 recorded as OPEN awaiting user review. All four validations in the Validation Plan were executed green on this branch before PR creation (tsc exit 0, vitest 8/8, e2e 2/2, biome check . exit 0 across 39 files).
+- 2026-12-22 (AGENT-git): Verified merge of PR #26 into `main` — merge commit `305e20ecbf2319aafdaa0e0b4bc3c9991007dd1d`, merged at 2026-12-22T18:21:20Z. Squashed; all three task commits (`1f309ee`, `6447dbb`) confirmed present in main's tree (diff vs origin/main is empty). Marking Status APPROVED.
 
 Append review requests, corrections, blockers and outcomes. Do not erase historical entries.
 
