@@ -3,8 +3,8 @@
 - **ID:** 00015
 - **Phase:** Phase 13 — Testing & Production Readiness
 - **Subphase:** 13.1 — Quality gates and coverage (CI, unit/integration/E2E tests)
-- **Status:** REVIEW
-- **Branch:** task/00015-ci-test-workflow-v2
+- **Status:** APPROVED
+- **Merged:** 2026-12-22, PR #24 squashed merge `dab4c96fac7d1a1bb4566d648cf9e9c557d2e4c5` on `main`
 - **Created:** 2026-12-22
 - **Dependencies:** None
 - **Estimated review size:** 3 files
@@ -107,8 +107,8 @@ The husky pre-commit hook ran without `--no-verify`.
 ## Pull Request
 
 - **PR:** [#24](https://github.com/EDnotSheeran/agent-first-saas-starter/pull/24) — `[TASK-00015] CI test workflow — lint/typecheck plus unit and E2E tests (no external exception config)`
-- **State:** OPEN, targeting `main`; supersedes closed PR #23.
-- **Checks:** Both required checks are now green (SUCCESS) at commit `a2734fe`.
+- **State:** MERGED by user on 2026-12-22T17:58:10Z; supersedes closed PR #23.
+- **Merged commit:** `dab4c96fac7d1a1bb4566d648cf9e9c557d2e4c5` (squashed merge onto main)
 
 ## Review Feedback and History
 
@@ -116,4 +116,10 @@ The husky pre-commit hook ran without `--no-verify`.
 
 ## Status Lifecycle
 
-This task stays in `REVIEW` while its pull request awaits the user's review, approval and merge. `APPROVED` must only be set by AGENT-git when the next authorized task starts after verified merge.
+- `IN_PROGRESS`: implemented on `task/00015-ci-test-workflow-v2` (v2, rebuilt after PR #23 was closed by the user).
+- `REVIEW`: PR #24 opened and CI verified green at commit `a2734fe`.
+- `APPROVED`: set by AGENT-git on 2026-12-22 after verifying the user's merge of PR #24 (`dab4c96`); this record is being finalized on branch `chore/task-approval-00015-records`. Task branches deleted from local and remote.
+
+## Notes and Blockers
+
+- None outstanding at approval.
