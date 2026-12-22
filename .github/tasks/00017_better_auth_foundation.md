@@ -3,7 +3,7 @@
 - **ID:** 00017
 - **Phase:** 03 — Authentication, Authorization & Tenancy
 - **Subphase:** 03.1 — Foundation
-- **Status:** REVIEW
+- **Status:** APPROVED
 - **Branch:** `task/00017-better-auth-foundation`
 - **Created:** 2026-12-22
 - **Dependencies:** TASK-00016 (merged); ADR-005 (Better Auth backend); ADR-004 (Prisma 7 / PostgreSQL)
@@ -134,15 +134,21 @@ Validation executed and results:
 
 ## Commits
 
-To be filled by `AGENT-git` after commit.
+- `44ab710` — feat(auth): add Better Auth foundation with native schema and route handler (PR #28 branch commit, squash-merged as `d6010b4`).
+- `55fa1c2` — docs(tasks): set TASK-00017 to REVIEW after opening PR #28 (PR #28 branch commit).
 
 ## Pull Request
 
-To be filled by `AGENT-git` after PR creation.
+- **PR:** [#28 — [TASK-00017] Better Auth foundation and schema](https://github.com/EDnotSheeran/agent-first-saas-starter/pull/28)
+- **State:** MERGED
+- **Merged:** 2026-12-22T18:53:12Z
+- **Merge commit:** `f4669d4175e01bd0f6ee7622f4889a16a95731f7`
 
 ## Review Feedback and History
 
 - 2026-12-22: Task planned and approved; schema generated via official Better Auth CLI against a minimal temporary config; migration applied; validations passed. Record rewritten to project template; Membership placeholder removed.
+- 2026-12-22: PR #28 opened for review; record set to REVIEW (commit `55fa1c2`).
+- 2026-12-22: PR #28 approved by the user and merged into `main` as merge commit `f4669d4175e01bd0f6ee7622f4889a16a95731f7`; record set to APPROVED.
 
 ## Status Lifecycle
 
