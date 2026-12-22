@@ -10,7 +10,11 @@
     "format": "biome format --write",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,cjs}": ["biome check --write"]
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -35,6 +39,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.4.2",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@testing-library/jest-dom": "^8.0.0",
@@ -45,7 +51,9 @@
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.4.0",
     "dotenv": "18.0.10",
+    "husky": "^9.1.7",
     "jsdom": "^31.3.0",
+    "lint-staged": "^17.7.1",
     "prisma": "7.10.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
