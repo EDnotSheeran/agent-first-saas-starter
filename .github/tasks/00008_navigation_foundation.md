@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | REVIEW |
+| Status | APPROVED |
 | Phase | 02 |
 | Subphase | 02.4 — Application state, forms and navigation foundations |
 | Depends on | TASK-00007 (state & form foundations slice) |
@@ -69,3 +69,4 @@ Out of scope:
 | 21/12/2026 | Approved & started | User approved plan; AGENT-git synced main (8a9c257) and created branch `task/00008-navigation-foundation`; chore commit `14c9dce` marking TASK-00006/00007 APPROVED |
 | 21/12/2026 | Implemented → REVIEW | App shell, nav config and `(dashboard)` route group implemented; validations run: `npx tsc --noEmit` exit 0 (after clearing stale `.next/types` for moved page); `npm run build` exit 0 with static `/`, `/_not-found` + dynamic `/api/server-time`; `npx biome check src\components\layout src\lib\navigation.ts "src\app\(dashboard)"` exit 0. Deviation: `npx biome check src` (all files) exits non-zero due to 2 errors + 1 warning in official generated `sidebar.tsx` only — `noDocumentCookie` warning (shadcn cookie persistence, intentional) and 2 `useExhaustiveDependencies` false positives on stable Base UI setState dispatchers (`setOpenMobile`). Not fixed: modifying generated component or applying the unsafe fix is out of scope; safe fixes were applied to all hand-written files. |
 | 21/12/2026 | Deviation (tooling) | shadcn CLI installed via `npx shadcn@latest add sidebar --yes --overwrite` after interactive prompts failed under non-interactive stdin redirection. No `package.json` dependency changes; only UI files added (`sidebar`, `sheet`, `skeleton`, `tooltip`, hook `use-mobile`). Icons use pre-existing `lucide-react ^1.94.0`. |
+| 21/12/2026 | Approved & next task authorized | User explicitly confirmed PR #10 was merged and approved continuation in this conversation. PR #10 verified `MERGED` at `2026-12-21T22:58:26Z`, merge commit `6f09538ce6b7b602aa6d02809fe55bd01598e02a`; status updated to `APPROVED` when TASK-00009 started. |
