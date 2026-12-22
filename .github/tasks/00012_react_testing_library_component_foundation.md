@@ -3,7 +3,7 @@
 - **ID:** 00012
 - **Phase:** 02 — Application Foundations
 - **Subphase:** 02.5 — Database and Test Foundations (Test stack, React Testing Library)
-- **Status:** REVIEW — implementation and validation complete; PR to be opened from `task/00012-rtl-component-testing-foundation` for user review/approval. Commit hashes, push confirmation and PR URL are recorded below once AGENT-git has created them.
+- **Status:** APPROVED — implementation and validation complete; PR #16 merged by user at 2026-12-22T14:39:33Z (squashed to commit `abcf3e7`). Local main fast-forwarded from `16d3f7e` to `abcf3e7`; task branch `task/00012-rtl-component-testing-foundation` safely deleted locally after content verification. TASK-00011 record remains APPROVED (no changes required).
 - **Branch:** task/00012-rtl-component-testing-foundation
 - **Created:** 22/12/2026
 - **Dependencies:** TASK-00010 (APPROVED; Vitest foundation merged via PR #14 at `16d3f7e`). No runtime database dependency — component tests do not touch PostgreSQL. ADR-017 approves React Testing Library as the component-test layer, and roadmap subphase 02.5 lists it as a separately reviewable task next in sequence after the Vitest foundation.
@@ -120,6 +120,7 @@ Append review requests, corrections, blockers and outcomes. Do not erase histori
 |---|---|---|
 | 22/12/2026 | Record created | Task record registered IN_PROGRESS per user directive; implementation not authorized to start in this step (bookkeeping-only). |
 | 22/12/2026 | PR opened | `AGENT-git` committed the task record only, pushed branch, and opened a bookkeeping PR. Status remains IN_PROGRESS because no implementation has started. |
+| 22/12/2026 | Merged & approved | PR #16 `[TASK-00012] React Testing Library component testing foundation` merged by user at 2026-12-22T14:39:33Z as squash commit `abcf3e78b84834c90277b87b862e284299324e79`. Local main fast-forwarded to this merge commit. Task branch safely deleted locally after content verification. |
 
 Do not set `APPROVED` during this task's own PR cycle; this record moves to APPROVED only after the user-approved PR is merged into `main` and independently verified by `AGENT-git`.
 
