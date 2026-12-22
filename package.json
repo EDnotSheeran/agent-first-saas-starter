@@ -14,13 +14,16 @@
     "prepare": "husky"
   },
   "lint-staged": {
-    "*.{ts,tsx}": ["biome check --write"]
+    "*.{ts,tsx}": [
+      "biome check --write"
+    ]
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
     "@hookform/resolvers": "^7.0.24",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
+    "better-auth": "1.7.31",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.94.0",
@@ -31,6 +34,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-hook-form": "^7.94.0",
+    "server-only": "0.0.1",
     "shadcn": "^4.24.1",
     "swr": "^2.5.1",
     "tw-animate-css": "^1.5.0",
