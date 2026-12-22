@@ -117,8 +117,8 @@ Implemented on 2026-12-22 in branch `task/00014-local-commit-hooks` (base `59b00
 
 ## Pull Request
 
-- **URL:** _pending AGENT-git PR creation_
-- **State:** PENDING — awaiting PR.
+- **URL:** https://github.com/EDnotSheeran/agent-first-saas-starter/pull/21
+- **State:** OPEN (base `main`, head `task/00014-local-commit-hooks`) — awaiting review by user. Mergeable: yes; checks: none configured on this branch yet (CI test pipeline deferred). Not approved, not merged; AGENT-git must never merge or approve.
 
 ## Review Feedback and History
 
