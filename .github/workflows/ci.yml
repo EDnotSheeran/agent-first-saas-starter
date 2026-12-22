@@ -36,7 +36,13 @@ jobs:
       # Next.js engine requires Node >= 20.9; pinned here so CI matches a single
       # supported runtime instead of relying on the runner default.
       - name: Typecheck
-        run: npx tsc --noEmit
+        # next typegen regenerates route types (LayoutProps, etc.) without a
+        # full build, as documented by Next.js for CI type-checking. On a fresh
+        # CI clone those generated types are absent, so bare tsc would fail with
+        # TS2304 "Cannot find name 'LayoutProps'" until they exist.
+        run: |
+          npx next typegen
+          npx tsc --noEmit
 
       # The scoped overrides in biome.json temporarily exclude the known
       # baseline in src/components/ui/sidebar.tsx (tracked as TASK-00016);

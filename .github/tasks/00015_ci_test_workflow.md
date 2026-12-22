@@ -127,7 +127,18 @@ Implemented on 2026-12-22 in branch `task/00015-ci-test-workflow` (base synced w
 
 ## Pull Request
 
-To be filled when AGENT-git opens the PR.
+**PR #23:** https://github.com/EDnotSheeran/agent-first-saas-starter/pull/23 — `[TASK-00015] CI test workflow — lint/typecheck plus unit and E2E`, against `main`. State at time of recording: OPEN, MERGEABLE. Merged only by the user; not approved or merged here.
+
+Authoritative commit hashes on this branch (see `git log`):
+
+| Hash | Message |
+| ---- | ------- |
+| `7a02430` | chore(ci): add CI test workflow for lint and tests on main and PRs |
+| `4eeff4c` | chore(ci, tasks): adopt Biome sidebar exception config via extends — adds `.github/biome-sidebar-exception.jsonc`, the one-line `extends` in tracked `biome.json`, and this record. |
+| `a71c9f2` | docs(tasks): clarify TASK-00015 final commit hash handling |
+| `05f90ce` | docs(tasks): record TASK-00015 CI first-run timing |
+
+## Review Feedback and History
 
 ## Review Feedback and History
 
@@ -137,4 +148,6 @@ To be filled when AGENT-git opens the PR.
 | 2026-12-22 | Implemented locally; status REVIEW | ci.yml added per plan. Local gates green (tsc, Vitest 8 tests, E2E 2 passed), negative gate check confirmed new errors still fail lint. See Implementation Results for details and deviations. |
 | 2026-12-22 | Baseline-handling approach changed to Option B-variant | User decided the override must not rename/restructure tracked files. Inline override abandoned (schema-invalid, then discovery-conflicted); adopted dedicated `.github/biome-sidebar-exception.jsonc` via a one-line `extends`. Temp artifacts cleaned; validations re-run against the final config. |
 | 2026-12-22 | Commit hash handling clarified | The commits table cannot embed this task record's own commit hash (self-reference, chicken-and-egg with amending). Final authoritative hashes: see the Pull Request description and `git log`. Hooks behaved correctly; no defects required fixing and none were bypassed. |
-| 2026-12-22 | PR opened; CI started running | Branch pushed (`task/00015-ci-test-workflow`, HEAD at time of push: see Pull Request description); PR #23 opened against `main` and the `CI` workflow run was triggered (run 51109777350, both jobs "Lint and typecheck" and "Tests (unit + E2E)" started queued→running). Final pass/fail to be recorded here once the run completes; this file is updated in review only after merge. |
+| 2026-12-22 | PR opened; CI started running | Branch pushed (`task/00015-ci-test-workflow`, HEAD at time of push: see Pull Request description); PR #23 opened against `main` and the `CI` workflow run was triggered. First queued run 51109777350 was **cancelled** — expected, not a defect: this repo's CI uses concurrency group `ci-${{ github.ref }}` with `cancel-in-progress`, so the second push to the branch superseded it (a later push cancelled an earlier in-flight run). |
+| 2026-12-22 | CI first real result — test green, lint RED | Run **51109916728** (branch head `05f90ce`) and independent manual re-trigger **51111283920** gave identical, reproducible results: job **"Tests (unit + E2E)" = SUCCESS**, job **"Lint and typecheck" = FAILED**. The lint failure is a real, previously-unseen CI-only condition — detailed below. |
+| 2026-12-22 | Root cause found; fix validated locally | Lint job failed at its `Typecheck` step with `error TS2304: Cannot find name 'LayoutProps'` at `src/app/(dashboard)/layout.tsx(3,55)` and `src/app/layout.tsx(23,50)`. Cause: those types are **Next.js-generated** (by `next dev`/`next build`) and a fresh CI clone has none. My earlier local green `tsc` was reading a **stale `.next/types/routes.d.ts`** left from prior dev activity — so local validation masked this; plain, honest reporting: I had not verified this exact step on a clean tree. Biome's own check step in the lint job **PASSED**, confirming the sidebar exception works in real CI. Fix per Next.js docs (`next typegen && tsc --noEmit`, safe and build-free for CI): applied to `ci.yml` Typecheck step. Local reproduction confirms the diagnosis: with generated route types removed, bare `tsc --noEmit` exits **2** (same TS2304 at both sites); after `next typegen`, `tsc --noEmit` exits **0**. |
