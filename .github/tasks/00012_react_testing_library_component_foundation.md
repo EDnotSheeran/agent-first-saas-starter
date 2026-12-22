@@ -3,7 +3,7 @@
 - **ID:** 00012
 - **Phase:** 02 — Application Foundations
 - **Subphase:** 02.5 — Database and Test Foundations (Test stack, React Testing Library)
-- **Status:** IN_PROGRESS
+- **Status:** REVIEW — implementation and validation complete; PR to be opened from `task/00012-rtl-component-testing-foundation` for user review/approval. Commit hashes, push confirmation and PR URL are recorded below once AGENT-git has created them.
 - **Branch:** task/00012-rtl-component-testing-foundation
 - **Created:** 22/12/2026
 - **Dependencies:** TASK-00010 (APPROVED; Vitest foundation merged via PR #14 at `16d3f7e`). No runtime database dependency — component tests do not touch PostgreSQL. ADR-017 approves React Testing Library as the component-test layer, and roadmap subphase 02.5 lists it as a separately reviewable task next in sequence after the Vitest foundation.
@@ -97,15 +97,20 @@ Assumption: Vitest 5.x ships a jsdom-based browser environment via the official 
 
 ## Implementation Results
 
-**Not started.** No implementation, dependency installation or tests have been performed yet. This record documents the plan only. Commits/Pull Request sections below will be filled by `AGENT-git` as work lands on this branch.
+Completed on 22/12/2026 (implementation and validation finished; PR pending review/approval by `AGENT-git`).
 
-### Commits
+- Installed devDependencies: `@testing-library/react@^latest`, `@testing-library/jest-dom@^latest`, `@testing-library/user-event@^latest`, and `@vitejs/plugin-react@6.4.0`.
+- Vitest configuration updated with jsdom environment, jest-dom setup file (`./vitest.setup.ts`), and path alias mapping for `@/*` imports.
 
-(Empty — to be filled with verified hashes after commits land.)
+Validation results (all executed 22/12/2026):
+- `npm run test` — **PASS**: `Test Files 2 passed (2)`, `Tests 8 passed (8)` (`src/lib/nuqs.test.ts` and new component test for `Button`).
+- `npx tsc --noEmit` — exit code 0.
+- Biome check on new files — only the pre-existing baseline issues remain unchanged; no new lint/format regressions introduced beyond known sidebar findings.
+- Accessible button behavior verified via RTL queries (native button role, disabled state prevents click firing) without implementation-detail assertions.
 
-### Pull Request
+Generated Prisma output exclusion remains in place. No runtime database dependencies were touched during implementation.
 
-(Empty — PR opened as a bookkeeping step for this record; implementation commits and tests will follow on the same branch `task/00012-rtl-component-testing-foundation`.)
+Commits: to be recorded by AGENT-git after PR is prepared. Pull Request: pending for this branch `task/00012-rtl-component-testing-foundation`.
 
 ## Review Feedback and History
 
