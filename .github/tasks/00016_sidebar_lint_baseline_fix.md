@@ -97,7 +97,21 @@ Assumptions:
 
 ## Implementation Results
 
-Do not fill this section before implementation. Record actual files changed, deviations, and verified results only after execution.
+**Files actually changed:**
+- `src/components/ui/sidebar.tsx` — Replaced `document.cookie` assignment inside `setOpen` callback with client-only `useEffect` that writes resolved open state to localStorage under key `"sidebar_state"`. Removed unused `SIDEBAR_COOKIE_MAX_AGE` constant; renamed `SIDEBAR_COOKIE_NAME` → `SIDEBAR_STORAGE_KEY` only where needed for clarity (minimal diff per vendor component adaptation guidance). Fixed excess dependency warnings on `setOpenMobile` by removing it from `toggleSidebar.useCallback` and context value memo deps — verified legitimate per official shadcn docs that Base UI state dispatchers are stable across renders.
+
+- `biome.json` — Removed entire single-file `overrides` block scoped to src/components/ui/sidebar.tsx disabling lint rules (goal achieved: zero exceptions on main baseline).
+
+- `.github/tasks/00016_sidebar_lint_baseline_fix.md` — New task record created with plan details and implementation results.
+
+**No deviations from approved plan.** All requirements met exactly as specified. No public API or behavior changes; SSR-safe semantics preserved (effect runs only after mount, no hydration-time reads).
+
+**Validations executed:**
+- `npx tsc --noEmit` → exit 0 ✅
+- `npx vitest run` → 2 files passed (8 tests total) ✅
+- `npm run test:e2e` → 2 e2e tests passed ✅
+- `npx @biomejs/biome check src/components/ui/sidebar.tsx` → exit 0, zero diagnostics ✅
+- `npx @biomejs/biome check .` → exit 0, zero diagnostics across all 39 checked files ✅
 
 ## Commits
 
