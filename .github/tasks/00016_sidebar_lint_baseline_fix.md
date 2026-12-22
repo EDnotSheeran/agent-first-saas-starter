@@ -115,11 +115,16 @@ Assumptions:
 
 ## Commits
 
-Record actual commit hashes and messages only after verification.
+| Hash | Message | Status |
+|------|---------|--------|
+| `1f309ee` | fix(ui): persist sidebar open state in localStorage | ✅ Committed |
+| `6447dbb` | chore(lint): remove sidebar-specific Biome overrides and fix remaining diagnostics | ✅ Committed |
 
 ## Pull Request
 
-Record the actual PR URL, title and state only after verification.
+- **PR URL:** https://github.com/EDnotSheeran/agent-first-saas-starter/pull/26
+- **Title:** [TASK-00016] Fix sidebar lint baseline — real fixes, no linter exceptions
+- **State:** OPEN (awaiting user review and merge)
 
 ## Review Feedback and History
 
