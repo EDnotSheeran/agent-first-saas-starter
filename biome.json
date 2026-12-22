@@ -7,7 +7,15 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["src/**", "*.ts", "*.tsx", "!.next", "!node_modules", "!.git"]
+    "includes": [
+      "src/**",
+      "*.ts",
+      "*.tsx",
+      "!src/generated",
+      "!.next",
+      "!node_modules",
+      "!.git"
+    ]
   },
   "formatter": {
     "enabled": true,
