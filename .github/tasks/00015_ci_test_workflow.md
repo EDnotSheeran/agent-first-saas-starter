@@ -90,11 +90,17 @@ Executed 2026-12-22 on branch `task/00015-ci-test-workflow-v2`. All validations 
 
 Deviations: the `npx next typegen` step in `ci.yml` was kept per plan (required on a fresh CI clone even though local run succeeded without it, since the route types may not be present in a clean clone after npm ci). No other deviations.
 
+### GitHub Actions
+
+Both jobs of PR #24's CI workflow completed SUCCESS at commit `a2734fe`. The runs were triggered by a clean retrigger (`ci: retrigger workflow...`) that superseded duplicate `pull_request` event runs previously queued on `ecc700d`. Per-job durations are not recorded here; both jobs completed successfully.
+
 ## Commits
 
 | Hash | Message |
 | ---- | ------- |
 | `a60bb60` | ci(test): add CI lint/typecheck and test workflow |
+| `ecc700d` | docs(tasks): finalize TASK-00015 record for review |
+| `a2734fe` | ci: retrigger workflow to refresh PR checks after superseded duplicate runs |
 
 The husky pre-commit hook ran without `--no-verify`.
 
@@ -102,6 +108,7 @@ The husky pre-commit hook ran without `--no-verify`.
 
 - **PR:** [#24](https://github.com/EDnotSheeran/agent-first-saas-starter/pull/24) — `[TASK-00015] CI test workflow — lint/typecheck plus unit and E2E tests (no external exception config)`
 - **State:** OPEN, targeting `main`; supersedes closed PR #23.
+- **Checks:** Both required checks are now green (SUCCESS) at commit `a2734fe`.
 
 ## Review Feedback and History
 
