@@ -3,7 +3,7 @@
 - **ID:** 00017
 - **Phase:** 03 — Authentication, Authorization & Tenancy
 - **Subphase:** 03.1 — Foundation
-- **Status:** IN_PROGRESS
+- **Status:** REVIEW
 - **Branch:** `task/00017-better-auth-foundation`
 - **Created:** 2026-12-22
 - **Dependencies:** TASK-00016 (merged); ADR-005 (Better Auth backend); ADR-004 (Prisma 7 / PostgreSQL)
