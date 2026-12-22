@@ -78,15 +78,30 @@ Verified facts:
 
 ## Result
 
-_Pending — to be filled with actual validation output, commit hashes and the real pull request reference._
+Executed 2026-12-22 on branch `task/00015-ci-test-workflow-v2`. All validations passed:
+
+| Command | Result |
+| ------- | ------ |
+| `npx tsc --noEmit` | exit 0 (typegen not required; type state present locally) |
+| `npx vitest run` | exit 0 — 2 test files, 8 tests passed |
+| `npm run test:e2e` | exit 0 — 2 Playwright tests passed (Chromium) |
+| `npx @biomejs/biome check src/components/ui/sidebar.tsx` (override active) | exit 0, no diagnostics |
+| Same command with override temporarily removed | exit 1 — exactly `lint/suspicious/noDocumentCookie` x1 plus `lint/correctness/useExhaustiveDependencies` x2 in sidebar.tsx; restored afterwards |
+
+Deviations: the `npx next typegen` step in `ci.yml` was kept per plan (required on a fresh CI clone even though local run succeeded without it, since the route types may not be present in a clean clone after npm ci). No other deviations.
 
 ## Commits
 
-_Reserved for actual commit hashes recorded after verification._
+| Hash | Message |
+| ---- | ------- |
+| `a60bb60` | ci(test): add CI lint/typecheck and test workflow |
+
+The husky pre-commit hook ran without `--no-verify`.
 
 ## Pull Request
 
-_Reserved for the actual PR URL, number and state recorded after opening it._
+- **PR:** [#24](https://github.com/EDnotSheeran/agent-first-saas-starter/pull/24) — `[TASK-00015] CI test workflow — lint/typecheck plus unit and E2E tests (no external exception config)`
+- **State:** OPEN, targeting `main`; supersedes closed PR #23.
 
 ## Review Feedback and History
 
