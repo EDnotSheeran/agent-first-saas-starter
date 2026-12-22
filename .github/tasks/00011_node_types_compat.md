@@ -3,8 +3,8 @@
 - **ID:** 00011
 - **Phase:** 02 — Application Foundations
 - **Subphase:** 02.5 — Database and Test Foundations (Test stack prerequisite)
-- **Status:** IN_PROGRESS
-- **Branch:** Not created — delivered inside TASK-00010 (`task/00010-vitest-unit-testing-foundation`); this record will transition to `APPROVED` when that PR is merged into `main`.
+- **Status:** APPROVED
+- **Branch:** Not created — delivered inside TASK-00010 (`task/00010-vitest-unit-testing-foundation`), which the user approved and merged (PR #14, squash `16d3f7e` on 22/12/2026).
 - **Dependencies:** None (direct dependency-manifest compatibility change)
 - **Estimated review size:** 1–2 files
 
