@@ -7,6 +7,7 @@
 - **Branch:** task/00010-vitest-unit-testing-foundation (created 22/12/2026 from origin/main at `83116a8`)
 - **Created:** 2026-12-22
 - **Dependencies:** TASK-00002 (APPROVED), TASK-00008 (APPROVED; PR #10 merged at `6f09538ce6b7b602aa6d02809fe55bd01598e02a`). No runtime dependency on TASK-00009 — unit tests do not touch PostgreSQL. ADR-017 (Vitest, React Testing Library, Playwright, MSW approved as the test stack).
+- **Issue:** https://github.com/EDnotSheeran/agent-first-saas-starter/issues/13 (opened 22/12/2026)
 - **Project item:** NOT SET — `.github/GITHUB_PROJECTS.md` not present in repo; gh token scopes lack `project`. Requires user action: `gh auth refresh -s read:project`, then add Issue #13 to Project https://github.com/users/EDnotSheeran/projects/1 with status In Progress.
 - **Estimated review size:** 3–4 files (plus `package-lock.json`)
 
