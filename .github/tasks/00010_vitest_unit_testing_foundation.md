@@ -3,7 +3,7 @@
 - **ID:** 00010
 - **Phase:** 02 — Application Foundations
 - **Subphase:** 02.5 — Database and Test Foundations (Test stack)
-- **Status:** REVIEW
+- **Status:** APPROVED
 - **Branch:** task/00010-vitest-unit-testing-foundation (created 22/12/2026 from origin/main at `83116a8`)
 - **Created:** 2026-12-22
 - **Dependencies:** TASK-00002 (APPROVED), TASK-00008 (APPROVED; PR #10 merged at `6f09538ce6b7b602aa6d02809fe55bd01598e02a`). No runtime dependency on TASK-00009 — unit tests do not touch PostgreSQL. ADR-017 (Vitest, React Testing Library, Playwright, MSW approved as the test stack).
@@ -145,8 +145,9 @@ Append review requests, corrections, blockers and outcomes. Do not erase histori
 | 22/12/2026 | Approved | User approved plan at 10:19 local time; branch creation authorized. |
 | 22/12/2026 | Implemented | Implementation and validation complete (see Implementation Results); deviations documented there. |
 | 22/12/2026 | PR opened | `AGENT-git` committed (`1954b77`, `e346a91`), pushed, and opened PR #14. Task moved to REVIEW pending user approval/merge of the PR. |
+| 22/12/2026 | Merged & approved | User reported merge; `AGENT-git` verified PR #14 MERGED (squash commit `16d3f7eaba5fb65ce5344d275b90170e8346cad2`, parent `4da2531`), Issue #13 auto-closed, local `main` fast-forwarded in sync, merged branch cleaned up. Record transitioned to APPROVED per lifecycle rule 5. Project item still not set (gh token lacks `read:project`). |
 
-Do not set `APPROVED` during the task's own PR cycle; that transition happens only for the next authorized task once this PR is verified merged into `main`.
+Do not set `APPROVED` during the task's own PR cycle; this record was moved to APPROVED only after the user-reported merge of PR #14 was independently verified by `AGENT-git`.
 
 ## Status Lifecycle
 
