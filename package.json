@@ -14,7 +14,7 @@
     "prepare": "husky"
   },
   "lint-staged": {
-    "*.{ts,tsx,cjs}": ["biome check --write"]
+    "*.{ts,tsx}": ["biome check --write"]
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
