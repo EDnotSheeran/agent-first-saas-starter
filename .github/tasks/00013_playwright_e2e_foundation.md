@@ -3,7 +3,7 @@
 - **ID:** 00013
 - **Phase:** 02 — Application foundations and quality gates
 - **Subphase:** 02.5 — Database and test foundations (test stack, Playwright)
-- **Status:** REVIEW
+- **Status:** APPROVED
 - **Branch:** task/00013-playwright-e2e-foundation (created by AGENT-git from main `cf78c8f`)
 - **Created:** 2026-12-22
 - **Dependencies:** TASK-00010 (APPROVED; Vitest foundation), TASK-00012 (APPROVED pending PR #17 merge)
@@ -136,8 +136,7 @@ Implemented on 2026-12-22 against `main` (`cf78c8f`) in branch `task/00013-playw
 
 - **URL:** https://github.com/EDnotSheeran/agent-first-saas-starter/pull/18
 - **Title:** [TASK-00013] Playwright E2E testing foundation
-- **State:** OPEN (created by AGENT-git; `MERGEABLE`, base `main` ← `task/00013-playwright-e2e-foundation`)
-- Awaiting user review and merge. CI checks queued at creation time; no CI result claimed here.
+- **State:** MERGED (squash merge commit `f427a32`, merged 2026-12-22T15:24:27Z after explicit user approval). No PR-level CI checks were configured for this repository, so no pipeline result is claimed; local and remote branches cleaned up via AGENT-git.
 
 ## Review Feedback and History
 
@@ -147,3 +146,4 @@ Implemented on 2026-12-22 against `main` (`cf78c8f`) in branch `task/00013-playw
 | 2026-12-22 | Implementation started | User approved ("pode implementar"). Branch created from main `cf78c8f` via AGENT-git after verifying PR #17 merge. Installed `@playwright/test@1.66.1`, provisioned Chromium, added config and initial spec. |
 | 2026-12-22 | Dev-server hydration blocker found | Playwright `webServer` runs blocked dev-server HMR cross-origin, leaving React unhydrated and all controls non-interactive under automation; production server comparison isolated the cause. Fixed via `allowedDevOrigins: ["127.0.0.1", "localhost"]`; suite green in two consecutive runs. |
 | 2026-12-22 | All validations passed | E2E (2 tests), tsc, Vitest (8 tests) green; Biome baseline unchanged. Status set to REVIEW. |
+| 2026-12-22 | PR merged and verified | User approved and merged PR #18 (squash `f427a32`). AGENT-git synced main, confirmed E2E/tsc green on main, cleaned up the feature branch locally and remotely. Record set to APPROVED. |
