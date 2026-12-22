@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
@@ -11,11 +11,22 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/features/auth/lib/auth-client";
 
-const signUpSchema = z.object({
-  name: z.string().min(2, "Name must contain at least 2 characters."),
-  email: z.email("Enter a valid email address."),
-  password: z.string().min(8, "Password must contain at least 8 characters."),
-});
+const signUpSchema = z
+  .object({
+    name: z.string().min(2, "Name must contain at least 2 characters."),
+    email: z.email("Enter a valid email address."),
+    password: z.string().min(8, "Password must contain at least 8 characters."),
+    confirmPassword: z.string(),
+  })
+  .superRefine((data, ctx) => {
+    if (data.password !== data.confirmPassword) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["confirmPassword"],
+        message: "Passwords do not match.",
+      });
+    }
+  });
 
 type SignUpFormValues = z.infer<typeof signUpSchema>;
 
@@ -32,7 +43,7 @@ export function SignUpForm() {
   const [serverError, setServerError] = React.useState<string | null>(null);
 
   const form = useForm<SignUpFormValues>({
-    defaultValues: { name: "", email: "", password: "" },
+    defaultValues: { name: "", email: "", password: "", confirmPassword: "" },
     resolver: zodResolver(signUpSchema),
     mode: "onSubmit",
     shouldFocusError: true,
@@ -69,11 +80,17 @@ export function SignUpForm() {
           type="text"
           autoComplete="name"
           aria-invalid={!!form.formState.errors.name}
-          aria-describedby={form.formState.errors.name ? "sign-up-name-error" : undefined}
+          aria-describedby={
+            form.formState.errors.name ? "sign-up-name-error" : undefined
+          }
           {...form.register("name")}
         />
         {form.formState.errors.name ? (
-          <p id="sign-up-name-error" className="text-destructive text-sm" role="alert">
+          <p
+            id="sign-up-name-error"
+            className="text-destructive text-sm"
+            role="alert"
+          >
             {form.formState.errors.name.message}
           </p>
         ) : null}
@@ -86,11 +103,17 @@ export function SignUpForm() {
           type="email"
           autoComplete="email"
           aria-invalid={!!form.formState.errors.email}
-          aria-describedby={form.formState.errors.email ? "sign-up-email-error" : undefined}
+          aria-describedby={
+            form.formState.errors.email ? "sign-up-email-error" : undefined
+          }
           {...form.register("email")}
         />
         {form.formState.errors.email ? (
-          <p id="sign-up-email-error" className="text-destructive text-sm" role="alert">
+          <p
+            id="sign-up-email-error"
+            className="text-destructive text-sm"
+            role="alert"
+          >
             {form.formState.errors.email.message}
           </p>
         ) : null}
@@ -103,12 +126,45 @@ export function SignUpForm() {
           type="password"
           autoComplete="new-password"
           aria-invalid={!!form.formState.errors.password}
-          aria-describedby={form.formState.errors.password ? "sign-up-password-error" : undefined}
+          aria-describedby={
+            form.formState.errors.password
+              ? "sign-up-password-error"
+              : undefined
+          }
           {...form.register("password")}
         />
         {form.formState.errors.password ? (
-          <p id="sign-up-password-error" className="text-destructive text-sm" role="alert">
+          <p
+            id="sign-up-password-error"
+            className="text-destructive text-sm"
+            role="alert"
+          >
             {form.formState.errors.password.message}
+          </p>
+        ) : null}
+      </div>
+
+      <div className="grid gap-2">
+        <Label htmlFor="sign-up-confirm">Confirm password</Label>
+        <Input
+          id="sign-up-confirm"
+          type="password"
+          autoComplete="new-password"
+          aria-invalid={!!form.formState.errors.confirmPassword}
+          aria-describedby={
+            form.formState.errors.confirmPassword
+              ? "sign-up-confirm-error"
+              : undefined
+          }
+          {...form.register("confirmPassword")}
+        />
+        {form.formState.errors.confirmPassword ? (
+          <p
+            id="sign-up-confirm-error"
+            className="text-destructive text-sm"
+            role="alert"
+          >
+            {form.formState.errors.confirmPassword.message}
           </p>
         ) : null}
       </div>

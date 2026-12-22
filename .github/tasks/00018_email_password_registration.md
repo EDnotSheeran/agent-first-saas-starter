@@ -4,6 +4,7 @@
 - **ID:** 00018
 - **Phase:** 03 — Authentication & Authorization Foundation
 - **Status:** REVIEW
+- **Remedies:** REMEDY-2 (CI failures fixed on branch)
 - **Owner:** project-planner / implementation-agent
 - **Depends on:** 00017 (better-auth + Prisma adapter wiring)
 
@@ -70,6 +71,33 @@ globally unique username server-side from the user's name.
   distinct usernames) was interrupted mid-session and should be covered by a
   QA task or manual smoke test.
 - Login/logout flows (subphase 03.2 tasks) will reuse `auth-client.ts`.
+
+### REMEDY-2 — CI remediation for PR #29 (2026-12-22)
+
+PR #29 failed both CI checks on this branch:
+1. `Lint and typecheck`: Biome format errors in `sign-up-form.tsx` (long ternaries
+   and multi-attribute `<p>` tags that the formatter expects to be split). The
+   earlier session's `biome check --write .` run silently missed this file, most
+   likely due to a stray UTF-8 BOM / CRLF line endings; the file is now normalized
+   to LF without BOM.
+2. `Unit and E2E tests`: 8 failures, all `Missing field with id sign-up-confirm`.
+   The test suite expected a confirm-password field that the component did not
+   render — an artifact of stale editor state during the original implementation
+   (the form was authored against outdated view/edit tool output and never
+   re-verified on disk). The confirmed password field is now implemented.
+
+Fix delivered in `src/features/auth/components/sign-up-form.tsx`:
+- `confirmPassword` added to the Zod 4 schema with a `superRefine` producing
+  `"Passwords do not match."` at path `["confirmPassword"]`.
+- New "Confirm password" field with stable id `sign-up-confirm`, plus an error
+  paragraph and accessible `aria-invalid`/`aria-describedby` wiring consistent
+  with the existing fields.
+- Submit payload unchanged: still only `{ email, name, password }`; the confirm
+  value is never forwarded to better-auth (client-side check only).
+
+Validations after the fix: `tsc --noEmit` exit 0; `biome check .` clean across
+the repository; full Vitest suite green including all sign-up cases covering
+validation paths, mismatched confirmation, generic server error and pending state.
 
 ## Review size
 ~12 files, one coherent auth-vertical-slice deliverable; schema + migration +
