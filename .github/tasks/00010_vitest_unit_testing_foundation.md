@@ -3,7 +3,7 @@
 - **ID:** 00010
 - **Phase:** 02 — Application Foundations
 - **Subphase:** 02.5 — Database and Test Foundations (Test stack)
-- **Status:** IN_PROGRESS
+- **Status:** REVIEW
 - **Branch:** task/00010-vitest-unit-testing-foundation (created 22/12/2026 from origin/main at `83116a8`)
 - **Created:** 2026-12-22
 - **Dependencies:** TASK-00002 (APPROVED), TASK-00008 (APPROVED; PR #10 merged at `6f09538ce6b7b602aa6d02809fe55bd01598e02a`). No runtime dependency on TASK-00009 — unit tests do not touch PostgreSQL. ADR-017 (Vitest, React Testing Library, Playwright, MSW approved as the test stack).
@@ -123,11 +123,16 @@ Generated Prisma output exclusion is in place (`exclude` includes `src/generated
 
 ## Commits
 
-Record actual commit hashes and messages only after verification.
+- `1954b77744bae302612d216e6ea9822660935de5` — `test(vitest): add unit testing foundation with Vitest 5 and @types/node ^24`
+- `e346a91c7f1dafec705ae8d9f86e7c8bbc6292a4` — `chore(tasks): record TASK-00010 implementation results and create TASK-00011`
+
+Pushed to `origin/task/00010-vitest-unit-testing-foundation`; remote ref verified by `AGENT-git`.
 
 ## Pull Request
 
-Record the actual PR URL, title and state only after verification.
+- **PR:** https://github.com/EDnotSheeran/agent-first-saas-starter/pull/14
+- **Title:** `[TASK-00010] Vitest unit testing foundation`
+- **State:** OPEN, targeting `main`; closes Issue #13 on merge. Project item status deferred (gh token lacks `read:project`).
 
 ## Review Feedback and History
 
@@ -138,6 +143,10 @@ Append review requests, corrections, blockers and outcomes. Do not erase histori
 | 22/12/2026 | Proposed | Plan preview presented during planning conversation; roadmap subphase 02.5 test-stack item selected as next atomic task after TASK-00009 merge. |
 | 22/12/2026 | Record created | Task record registered as PENDING per project-planner workflow; implementation not authorized to start yet. |
 | 22/12/2026 | Approved | User approved plan at 10:19 local time; branch creation authorized. |
+| 22/12/2026 | Implemented | Implementation and validation complete (see Implementation Results); deviations documented there. |
+| 22/12/2026 | PR opened | `AGENT-git` committed (`1954b77`, `e346a91`), pushed, and opened PR #14. Task moved to REVIEW pending user approval/merge of the PR. |
+
+Do not set `APPROVED` during the task's own PR cycle; that transition happens only for the next authorized task once this PR is verified merged into `main`.
 
 ## Status Lifecycle
 
