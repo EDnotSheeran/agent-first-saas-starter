@@ -123,7 +123,7 @@ Implemented on 2026-12-22 in branch `task/00015-ci-test-workflow` (base synced w
 | Hash | Message | Scope |
 | ---- | ------- | ----- |
 | `7a02430` | chore(ci): add CI test workflow for lint and tests on main and PRs | `.github/workflows/ci.yml` (new). |
-| `31c6edbc07eea8860db4a7edc044e2e3fe1dc9c6` | chore(ci, tasks): adopt Biome sidebar exception config via extends | `.github/biome-sidebar-exception.jsonc` (new), `biome.json` (`extends` line), `.github/tasks/00015_ci_test_workflow.md`. |
+| (see PR) | chore(ci, tasks): adopt Biome sidebar exception config via extends — records the final commit for this task; a task record cannot embed its own hash (self-reference), so the authoritative hash is captured in the Pull Request description and git history. Scope: `.github/biome-sidebar-exception.jsonc` (new), `biome.json` (`extends` line), this record. |
 
 ## Pull Request
 
@@ -136,3 +136,4 @@ To be filled when AGENT-git opens the PR.
 | 2026-12-22 | Record created as PENDING | Proposal presented to user (Variant A: scoped Biome override + dedicated follow-up TASK-00016). User approved and requested implementation. |
 | 2026-12-22 | Implemented locally; status REVIEW | ci.yml added per plan. Local gates green (tsc, Vitest 8 tests, E2E 2 passed), negative gate check confirmed new errors still fail lint. See Implementation Results for details and deviations. |
 | 2026-12-22 | Baseline-handling approach changed to Option B-variant | User decided the override must not rename/restructure tracked files. Inline override abandoned (schema-invalid, then discovery-conflicted); adopted dedicated `.github/biome-sidebar-exception.jsonc` via a one-line `extends`. Temp artifacts cleaned; validations re-run against the final config. |
+| 2026-12-22 | Commit hash handling clarified | The commits table cannot embed this task record's own commit hash (self-reference, chicken-and-egg with amending). Final authoritative hashes: see the Pull Request description and `git log`. Hooks behaved correctly; no defects required fixing and none were bypassed. |
