@@ -101,7 +101,25 @@ Assumption: Vitest's zero-config defaults (Node environment, `**/*.{test,spec}.?
 
 ## Implementation Results
 
-_Not started._ Do not fill before implementation.
+Completed on 22/12/2026 (implementation and validation finished; PR pending via `AGENT-git`).
+
+- Installed `vitest@5.1.2` as devDependency on Node v26.15.1. Peer install succeeded without `--legacy-peer-deps`.
+- Bumped `@types/node` from `^20` to `^24.0.0` in the root manifest. **This deviation absorbs TASK-00011**: Vitest 5.x peers require `@types/node ^22 || >=24`, and the project ships `@types/node@^20`. The manifest update was executed as part of this task because no separate TASK-00011 implementation exists; see the TASK-00011 record for final disposition.
+- Added scripts: `"test": "vitest run"`, `"test:watch": "vitest"` (no existing script replaced).
+
+Config deviations from the original plan, both necessary and recorded here:
+1. The planned `exclude: ["src/generated/**"]` **replaces** Vitest's defaults (`'**/node_modules/**'`, `'**/.git/**'`) instead of merging with them. The full default exclude had to be restored or Vitest swept dependency-internal test files (`fast-uri`, `find-my-way`, `zod`, etc.), producing ~16 failures from missing optional devDeps — unrelated project noise.
+2. An explicit `include: ["src/**/*.{test,spec}.?(c|m)[jt]s?(x)"]` was added as the stronger guard: it restricts collection to project source regardless of what a dependency might add under `node_modules`. This is stricter than the plan's rely-on-defaults assumption.
+3. Test files require explicit `{ describe, it, expect }` imports from `vitest` rather than relying on injected globals; Vitest 5 does not auto-inject them (`globals: false`). Explicit imports were chosen (testing conventions favor explicitness and tree-shakeability). The config comment documents the decision.
+4. Known benign warning observed at runtime: Vite warns about ESM syntax in `vitest.config.ts` loaded as CommonJS because `package.json` has no `"type": "module"`. No functional impact; not acted on since adding `"type": "module"` is an out-of-scope manifest-level change and the warning disappears once Vite's native config loader becomes default.
+
+Validation results (all executed 22/12/2026):
+- `npm run test` — **PASS**: `Test Files 1 passed (1)`, `Tests 6 passed (6)` (`src/lib/nuqs.test.ts`).
+- `npx tsc --noEmit` — exit code 0, no output.
+- Biome check on new files (`npx biome check --write src\lib\nuqs.test.ts vitest.config.ts`) — normalized line endings and import ordering; full check afterwards shows only the pre-existing `src/components/ui/sidebar.tsx` baseline (1 `noDocumentCookie` warning, 2 `useExhaustiveDependencies` errors from TASK-00008), unchanged.
+- ADR-015 parser coverage verified: valid parse, documented default when key absent, fallback for invalid enum value, serializer round-trip, and null omission — all green.
+
+Generated Prisma output exclusion is in place (`exclude` includes `src/generated/**` alongside the restored defaults).
 
 ## Commits
 
